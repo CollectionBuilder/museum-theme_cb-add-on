@@ -40,7 +40,7 @@ Add to CB-CSV project:
 
 - Start a CollectionBuilder-CSV project (or use your existing one!).
 - Download this add-on to your computer (click "Code" > "Download ZIP", then unzip package).
-- Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md", "MUSEUM-THEME.md", "CLAUDE.md" and "LICENSE") and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
+- Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md", "MUSEUM-THEME.md", "CLAUDE.md", "LICENSE" and the ".github" folder) and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
 - Make the small edits in [Changes to Existing Files](#changes-to-existing-files) below. A theme changes every page, so unlike other add-ons it needs a few lines in CB-CSV's own templates.
 
 ### Install as a Gem (alternative)
@@ -168,7 +168,7 @@ The same steps work for your own look:
 
 ## Where to Send Fixes
 
-The theme files in this add-on are a copy of the [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) gem; `MUSEUM-THEME.md` lists them with the version. Please send fixes to cb-museum-theme (issue or pull request). The copy here is updated from the gem with its `script/vendor_copy.rb`.
+The theme files in this add-on are a copy of the [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) gem; `MUSEUM-THEME.md` lists them with the version. Please send fixes to cb-museum-theme (issue or pull request). The copy here is updated from the gem with its `script/vendor_copy.rb`. The `copies` workflow (`.github/workflows/copies.yml`) checks on every pull request that the copy still matches that version of the gem.
 
 ## License
 
