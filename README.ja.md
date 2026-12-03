@@ -47,7 +47,7 @@ CB-CSV のプロジェクトに足す:
 
 同じファイルを Jekyll のテーマ gem にしたものが [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) です。版の番号 1 つでテーマを更新したいときは、コピーの代わりにこちらを使います。
 
-- `Gemfile` に足す: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.1.1"`
+- `Gemfile` に足す: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.1.5"`
 - `_config.yml` に足す: `theme: cb-museum-theme`
 - `bundle install` のあと、同じく「[既存のファイルへの変更](#既存のファイルへの変更)」を行う。
 
