@@ -40,7 +40,7 @@ CB-CSV のプロジェクトに足す:
 
 - CollectionBuilder-CSV のプロジェクトを始める（既存のものでもかまいません）。
 - このアドオンを手元に落とす（「Code」→「Download ZIP」で落とし、展開する）。
-- 「README.md」「README.ja.md」「MUSEUM-THEME.md」「CLAUDE.md」「LICENSE」以外のファイルとフォルダをすべて、CB-CSV のプロジェクトにコピーする。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に入ります（既存のファイルを消したり上書きしたりしないでください）。
+- 「README.md」「README.ja.md」「MUSEUM-THEME.md」「CLAUDE.md」「LICENSE」と「.github」フォルダ以外のファイルとフォルダをすべて、CB-CSV のプロジェクトにコピーする。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に入ります（既存のファイルを消したり上書きしたりしないでください）。
 - 下の「[既存のファイルへの変更](#既存のファイルへの変更)」の数行を書き足す。テーマはすべてのページに効くので、ほかのアドオンと違い、CB-CSV のテンプレートに数行の手入れが要ります。
 
 ### gem として入れる（別の方法）
@@ -167,7 +167,7 @@ CB-CSV のメニュー（`_includes/collection-nav.html`）とタイトルの帯
 
 ## 直しの送り先
 
-この add-on のテーマのファイルは、gem の [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) の写しです。ファイルの一覧と版は `MUSEUM-THEME.md` にあります。直しは cb-museum-theme に送ってください（issue か pull request）。ここの写しは、gem の `script/vendor_copy.rb` で更新します。
+この add-on のテーマのファイルは、gem の [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) の写しです。ファイルの一覧と版は `MUSEUM-THEME.md` にあります。直しは cb-museum-theme に送ってください（issue か pull request）。ここの写しは、gem の `script/vendor_copy.rb` で更新します。プルリクエストのたびに、`copies` のワークフロー（`.github/workflows/copies.yml`）が、写しがその版の gem と同じかを確かめます。
 
 ## ライセンス
 
