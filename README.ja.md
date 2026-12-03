@@ -30,6 +30,7 @@ CollectionBuilder-CSV のアドオン: Museum テーマ
 | `_includes/color-mode-toggle.html` | メニューのライト／ダーク切り替えボタン |
 | `_includes/museum-header.html` | 全ページの上端。メニューとタイトルの帯を、見た目に合った順で出す |
 | `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名（modern）と切り替えボタンを足し、狭い画面のロゴを外したもの |
+| `_includes/museum-nav-extra.html` | メニューの帯の検索欄の後ろにある空きの枠。自分の項目（言語の切り替えなど）を置く |
 | `_includes/view-mode-toggle.html` | 一覧と検索のページの、格子／リストの切り替えボタン |
 | `_layouts/home-museum.html` | 任意のトップページ。大きな検索欄、検索語の例、画像の一覧 |
 
@@ -39,7 +40,7 @@ CB-CSV のプロジェクトに足す:
 
 - CollectionBuilder-CSV のプロジェクトを始める（既存のものでもかまいません）。
 - このアドオンを手元に落とす（「Code」→「Download ZIP」で落とし、展開する）。
-- 「README.md」「README.ja.md」「LICENSE」以外のファイルとフォルダをすべて、CB-CSV のプロジェクトにコピーする。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に入ります（既存のファイルを消したり上書きしたりしないでください）。
+- 「README.md」「README.ja.md」「MUSEUM-THEME.md」「CLAUDE.md」「LICENSE」以外のファイルとフォルダをすべて、CB-CSV のプロジェクトにコピーする。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に入ります（既存のファイルを消したり上書きしたりしないでください）。
 - 下の「[既存のファイルへの変更](#既存のファイルへの変更)」の数行を書き足す。テーマはすべてのページに効くので、ほかのアドオンと違い、CB-CSV のテンプレートに数行の手入れが要ります。
 
 ### gem として入れる（別の方法）
@@ -131,6 +132,7 @@ CB-CSV のメニュー（`_includes/collection-nav.html`）とタイトルの帯
 英語以外のサイトでは、`_config.yml` に `lang: ja`（またはその言語コード）を足すか、`_layouts/default.html` の先頭にある `lang="en"` をその言語に替えてください。テーマは `<html lang>` の値でフォントを選びます。
 
 メニューの項目は、これまでどおり `_data/config-nav.csv` から作られます。
+検索欄の後ろに項目を足すときは、`_includes/museum-nav.html` を直さず、`_includes/museum-nav-extra.html`（add-on では空）に書いてください。
 `_includes/collection-nav.html` を自分で直している場合は、同じ直しを `_includes/museum-nav.html` にも入れてください。CB-CSV の新しい版でメニューが変わったときも同じです。
 
 ## 自分好みに直す
@@ -162,6 +164,10 @@ CB-CSV のメニュー（`_includes/collection-nav.html`）とタイトルの帯
 ## 使用例
 
 - [cb-theme-test](https://nakamura196.github.io/cb-theme-test/)（[リポジトリ](https://github.com/nakamura196/cb-theme-test)）: CB-CSV のデモ資料にこのアドオンを入れたもの。modern の見た目で、ライト／ダークの切り替えあり。
+
+## 直しの送り先
+
+この add-on のテーマのファイルは、gem の [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) の写しです。ファイルの一覧と版は `MUSEUM-THEME.md` にあります。直しは cb-museum-theme に送ってください（issue か pull request）。ここの写しは、gem の `script/vendor_copy.rb` で更新します。
 
 ## ライセンス
 

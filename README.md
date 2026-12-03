@@ -30,6 +30,7 @@ This cb-add-on contains:
 | `_includes/color-mode-toggle.html` | the light/dark button in the menu |
 | `_includes/museum-header.html` | the top of every page: menu and title banner, in the order of the look |
 | `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name (modern) and the switch, without the small-screen logo |
+| `_includes/museum-nav-extra.html` | an empty slot in the menu bar after the search box, for your own items (for example a language switch) |
 | `_includes/view-mode-toggle.html` | the grid/list layout switch for Browse and Search pages |
 | `_layouts/home-museum.html` | optional home page: large search box, example queries, image grid |
 
@@ -39,7 +40,7 @@ Add to CB-CSV project:
 
 - Start a CollectionBuilder-CSV project (or use your existing one!).
 - Download this add-on to your computer (click "Code" > "Download ZIP", then unzip package).
-- Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md" and "LICENSE") and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
+- Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md", "MUSEUM-THEME.md", "CLAUDE.md" and "LICENSE") and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
 - Make the small edits in [Changes to Existing Files](#changes-to-existing-files) below. A theme changes every page, so unlike other add-ons it needs a few lines in CB-CSV's own templates.
 
 ### Install as a Gem (alternative)
@@ -131,6 +132,7 @@ To remove the theme, undo these edits. The add-on's files are then no longer use
 If your site is not in English, set `lang: ja` (or your language code) in `_config.yml`, or change `lang="en"` at the top of `_layouts/default.html`. The theme picks its fonts from `<html lang>`.
 
 The menu items still come from `_data/config-nav.csv`, as before.
+To add items to the menu bar after the search box, put them in `_includes/museum-nav-extra.html` (empty in the add-on) instead of editing `_includes/museum-nav.html`.
 If you have changed `_includes/collection-nav.html` yourself, make the same change in `_includes/museum-nav.html`; the same applies when a newer CB-CSV changes its menu.
 
 ## Customize
@@ -163,6 +165,10 @@ The same steps work for your own look:
 ## Example
 
 - [cb-theme-test](https://nakamura196.github.io/cb-theme-test/) ([repository](https://github.com/nakamura196/cb-theme-test)): CB-CSV's demo collection with this add-on, in the modern look with the light/dark switch.
+
+## Where to Send Fixes
+
+The theme files in this add-on are a copy of the [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) gem; `MUSEUM-THEME.md` lists them with the version. Please send fixes to cb-museum-theme (issue or pull request). The copy here is updated from the gem with its `script/vendor_copy.rb`.
 
 ## License
 
