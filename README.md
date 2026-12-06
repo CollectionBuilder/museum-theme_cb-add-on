@@ -44,7 +44,7 @@ Add to CB-CSV project:
 
 The same files are also packaged as a Jekyll theme gem, [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme). Use it instead of copying if you want to update the theme by changing one version number.
 
-- Add to `Gemfile`: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.1.5"`
+- Add to `Gemfile`: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.2.0"`
 - Add to `_config.yml`: `theme: cb-museum-theme`
 - Run `bundle install`, then make the same [Changes to Existing Files](#changes-to-existing-files).
 
