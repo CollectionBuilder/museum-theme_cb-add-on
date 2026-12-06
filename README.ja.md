@@ -2,7 +2,7 @@
 
 CollectionBuilder-CSV のアドオン: Museum テーマ
 
-このリポジトリは、CollectionBuilder-CSV（CB-CSV）のプロジェクトに、2 種類の見た目、ライト／ダークの切り替え、美術館風のトップページを足すためのテンプレートファイルを提供します。このフォルダ構成のまま、CB-CSV のリポジトリにそのままコピーして使います。
+このリポジトリは、CollectionBuilder-CSV（CB-CSV）のプロジェクトに、新しい見た目、ライト／ダークの切り替え、美術館風のトップページを足すためのテンプレートファイルを提供します。このフォルダ構成のまま、CB-CSV のリポジトリにそのままコピーして使います。
 
 *注: そのまま使えるのは CB-CSV だけです。ほかのテンプレートには対応していません。*
 
@@ -10,12 +10,9 @@ CollectionBuilder-CSV のアドオン: Museum テーマ
 
 ## Museum テーマ
 
-サイト全体の見た目を 2 種類から選べます。
+サイト全体の見た目は 1 種類です。白と紺。見出しはゴシック体。サイト名・メニュー・検索が 1 行に並びます。
 
-- **modern**: 白と紺。見出しはゴシック体。サイト名・メニュー・検索が 1 行に並ぶ
-- **museum**: 生成りの紙の色。見出しは明朝体。タイトルの帯がメニューの上に出る
-
-どちらにもダーク用の配色があります。メニューに切り替えボタンを出すこともできます（閲覧者が選ぶまでは OS の設定に従います）。
+ダーク用の配色もあります。メニューに切り替えボタンを出すこともできます（閲覧者が選ぶまでは OS の設定に従います）。
 スタイルは CB-CSV が使っている Bootstrap 5.3 の [CSS 変数](https://getbootstrap.com/docs/5.3/customize/css-variables/) を通して効くので、CollectionBuilder の部品（ボタン、モーダル、表、一覧・検索ページ）は、テンプレートを変えなくても配色に従います。
 フォントはページの言語で選ばれます。英語・日本語・中国語・韓国語の資料で同じテーマが使えます。
 フォントのファイルやライブラリは足しません。
@@ -24,12 +21,12 @@ CollectionBuilder-CSV のアドオン: Museum テーマ
 
 | ファイル | 役割 |
 | --- | --- |
-| `_sass/_museum.scss` | museum の配色（`--museum-*` の変数）と部品のスタイル |
-| `_sass/_modern.scss` | modern の配色、ダークの配色、1 行のヘッダー、資料ページの組み方 |
-| `_includes/head/color-mode.html` | ページを描く前に、見た目（`data-style`）、ライト／ダーク、格子／リストの表示を決める（ダークのページが一瞬白く光らないように） |
+| `_sass/_museum.scss` | 土台のスタイル。部品、余白、`--museum-*` の変数 |
+| `_sass/_modern.scss` | 見た目そのもの。配色、ダークの配色、1 行のヘッダー、資料ページの組み方 |
+| `_includes/head/color-mode.html` | ページを描く前に、見た目（`data-style="modern"`）、ライト／ダーク、格子／リストの表示を決める（ダークのページが一瞬白く光らないように） |
 | `_includes/color-mode-toggle.html` | メニューのライト／ダーク切り替えボタン |
-| `_includes/museum-header.html` | 全ページの上端。メニューとタイトルの帯を、見た目に合った順で出す |
-| `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名（modern）と切り替えボタンを足し、狭い画面のロゴを外したもの |
+| `_includes/museum-header.html` | 全ページの上端。メニュー、続けてタイトルの帯を出す |
+| `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名と切り替えボタンを足し、狭い画面のロゴを外したもの |
 | `_includes/museum-nav-extra.html` | メニューの帯の検索欄の後ろにある空きの枠。自分の項目（言語の切り替えなど）を置く |
 | `_includes/view-mode-toggle.html` | 一覧と検索のページの、格子／リストの切り替えボタン |
 | `_layouts/home-museum.html` | 任意のトップページ。大きな検索欄、検索語の例、画像の一覧 |
@@ -53,12 +50,11 @@ CB-CSV のプロジェクトに足す:
 
 Jekyll は、gem の中のファイルより、サイトにある同じ名前のファイルを先に使います。テーマのファイルを 1 つだけ差し替えたいときは、そのファイルをサイトにコピーして直せます。
 
-### 見た目を選ぶ
+### 表示の設定
 
 `_data/theme.yml` に足す:
 
 ```yaml
-theme-style: modern       # modern / museum
 color-mode-toggle: true   # メニューのライト／ダーク切り替え。false でライトのまま
 view-mode-toggle: true    # 一覧と検索の、格子／リストの切り替え（既定: true）
 default-view: grid        # 一覧と検索の最初の表示: grid / list（既定: grid）
@@ -139,13 +135,12 @@ CB-CSV のメニュー（`_includes/collection-nav.html`）とタイトルの帯
 
 上から順に試してください。
 
-1. `_data/theme.yml` の**設定**: `theme-style`、`color-mode-toggle`、`view-mode-toggle`、`default-view`、`thumb-fit`、`font-cdn`。格子／リストの切り替えボタンは、一覧と検索のページに自動で入ります。置く場所を自分で決めるときは、そこに `{% include view-mode-toggle.html %}` を書きます。
-2. `_sass/_custom.scss` の `@use` の行のあとで**変数**を上書きする。色・フォント・角の丸みはすべて `--museum-*` の変数で、一覧は `_sass/_museum.scss`（ライト）と `_sass/_modern.scss`（modern とダーク）の冒頭にあります。例:
+1. `_data/theme.yml` の**設定**: `color-mode-toggle`、`view-mode-toggle`、`default-view`、`thumb-fit`、`font-cdn`。格子／リストの切り替えボタンは、一覧と検索のページに自動で入ります。置く場所を自分で決めるときは、そこに `{% include view-mode-toggle.html %}` を書きます。
+2. `_sass/_custom.scss` の `@use` の行のあとで**変数**を上書きする。色・フォント・角の丸みはすべて `--museum-*` の変数で、一覧は `_sass/_museum.scss`（土台）と `_sass/_modern.scss`（見た目とダーク）の冒頭にあります。例:
 
    ```scss
    :root { --museum-accent: #2a4f7a; --museum-accent-rgb: 42, 79, 122; }
    :root[data-bs-theme="dark"] { --museum-accent: #7da8d6; }
-   :root { --museum-heading-font: var(--museum-sans); } // museum の見出しをゴシック体に
    ```
 
 3. `_sass/_custom.scss` の変数のあとに、**規則を足す**。
@@ -157,13 +152,19 @@ CB-CSV のメニュー（`_includes/collection-nav.html`）とタイトルの帯
 
 1. **Bootstrap の変数から始める。** Bootstrap 5.3 は、色・フォント・角の丸みを CSS 変数（`--bs-body-bg`、`--bs-primary`、`--bs-border-radius` など）から読みます。新しい Sass のファイルで一度設定すれば、すべての部品が従います。`_sass/_museum.scss` は、自前の短い変数の一覧からこれらを設定しているので、1 つの配色でサイト全体が決まります。
 2. **スタイルは `_sass/` の下の新しいファイルに書き**、CB-CSV がこのために空けている `_sass/_custom.scss` の末尾で `@use` する。`_base.scss` など CB-CSV の Sass のファイルは直さない。
-3. **見た目の切り替えは属性に掛ける。** 2 つ目の見た目は `:root[data-style="modern"]` のようなセレクタの下に書き、その属性を `_data/theme.yml` から付ける（`_includes/head/color-mode.html`）。ダークは Bootstrap の `[data-bs-theme="dark"]` を使う。
+3. **見た目は属性に掛ける。** `:root[data-style="modern"]` のようなセレクタの下に書き、その属性を `_includes/head/color-mode.html` で付ける。見た目を増やすときは、同じ属性の別の値にする。ダークは Bootstrap の `[data-bs-theme="dark"]` を使う。
 4. **HTML を足すときは、新しい include とレイアウトにする。** 名前は CB-CSV が使っていないものにする。新しいトップページは、`home-museum` のように、ページが front matter で選ぶ新しいレイアウトにする。
 5. **CB-CSV のテンプレートへの手入れは、自分の include を呼ぶ数行にとどめる。** include を丸ごと変えたいときは、ここでのメニューのように、新しい名前で写してから写しを直す。CB-CSV のファイルは直さない。手入れは上のように README に書き出しておく。CB-CSV の新しい版でもやり直せるように。
 
 ## 使用例
 
 - [cb-theme-test](https://nakamura196.github.io/cb-theme-test/)（[リポジトリ](https://github.com/nakamura196/cb-theme-test)）: CB-CSV のデモ資料にこのアドオンを入れたもの。modern の見た目で、ライト／ダークの切り替えあり。
+
+## 0.1 からの更新
+
+バージョン 0.2.0 の見た目は 1 種類です。`museum`（生成りの紙の色、明朝体の見出し、メニューの上のタイトルの帯）はなくなり、`_data/theme.yml` の `theme-style` は無視されます。その行は消してかまいません。
+`theme-style: modern` だったサイトの見た目は変わりません。`museum` だったサイトは modern の見た目になります。
+このアドオンの写しを更新するときは、`MUSEUM-THEME.md` に並んでいるファイルを新しいものに入れ替えます。
 
 ## 直しの送り先
 
