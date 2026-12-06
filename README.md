@@ -2,7 +2,7 @@
 
 CollectionBuilder-CSV Add-on: Museum Theme
 
-This repository provides template files to add two new looks, a light/dark switch and a museum-style home page to a CollectionBuilder-CSV project. The files in this directory structure can be copied directly into a CB-CSV repository to add the new features.
+This repository provides template files to add a new look, a light/dark switch and a museum-style home page to a CollectionBuilder-CSV project. The files in this directory structure can be copied directly into a CB-CSV repository to add the new features.
 
 *note: only compatible with CB-CSV out of the box, not other templates.*
 
@@ -10,12 +10,9 @@ This repository provides template files to add two new looks, a light/dark switc
 
 ## Museum Theme
 
-Two looks for the whole site:
+One look for the whole site: white and navy, sans-serif headings, and the site name, menu and search on one row.
 
-- **modern**: white and navy, sans-serif headings, the site name, menu and search on one row
-- **museum**: warm paper, serif headings, the title banner above the menu
-
-Both have a dark palette, and an optional switch in the menu lets visitors choose light or dark (it follows the operating system until they choose).
+It has a dark palette, and an optional switch in the menu lets visitors choose light or dark (it follows the operating system until they choose).
 The styles work through [Bootstrap 5.3 CSS variables](https://getbootstrap.com/docs/5.3/customize/css-variables/), the same Bootstrap that CB-CSV uses, so CollectionBuilder's own components (buttons, modals, tables, the browse and search pages) follow the palette without changes to their templates.
 Fonts are picked by the page language, so the same theme works for English, Japanese, Chinese and Korean collections.
 No font files or libraries are added.
@@ -24,12 +21,12 @@ This cb-add-on contains:
 
 | File | What it does |
 | --- | --- |
-| `_sass/_museum.scss` | museum palette (`--museum-*` variables) and component styles |
-| `_sass/_modern.scss` | modern palette, dark palettes, one-row header, item-page layout |
-| `_includes/head/color-mode.html` | sets the look (`data-style`), light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn, so a dark page does not flash white |
+| `_sass/_museum.scss` | base styles: components, spacing and the `--museum-*` variables |
+| `_sass/_modern.scss` | the look: palette, dark palette, one-row header, item-page layout |
+| `_includes/head/color-mode.html` | sets the look (`data-style="modern"`), light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn, so a dark page does not flash white |
 | `_includes/color-mode-toggle.html` | the light/dark button in the menu |
-| `_includes/museum-header.html` | the top of every page: menu and title banner, in the order of the look |
-| `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name (modern) and the switch, without the small-screen logo |
+| `_includes/museum-header.html` | the top of every page: the menu, then the title banner |
+| `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name and the switch, without the small-screen logo |
 | `_includes/museum-nav-extra.html` | an empty slot in the menu bar after the search box, for your own items (for example a language switch) |
 | `_includes/view-mode-toggle.html` | the grid/list layout switch for Browse and Search pages |
 | `_layouts/home-museum.html` | optional home page: large search box, example queries, image grid |
@@ -53,12 +50,11 @@ The same files are also packaged as a Jekyll theme gem, [cb-museum-theme](https:
 
 Jekyll uses a file in your site before the file of the same name in the gem, so you can still replace any one of the theme's files by copying it into your site.
 
-### Choose the Look
+### Choose the Display Options
 
 In `_data/theme.yml`, add:
 
 ```yaml
-theme-style: modern       # modern / museum
 color-mode-toggle: true   # light/dark switch in the menu; false to keep the site light
 view-mode-toggle: true    # grid/list switch on Browse and Search (default: true)
 default-view: grid        # first layout on Browse and Search: grid / list (default: grid)
@@ -139,13 +135,12 @@ If you have changed `_includes/collection-nav.html` yourself, make the same chan
 
 Try these in order.
 
-1. **Settings** in `_data/theme.yml`: `theme-style`, `color-mode-toggle`, `view-mode-toggle`, `default-view`, `thumb-fit`, `font-cdn`. The grid/list switch is added to Browse and Search automatically; to place it yourself, put `{% include view-mode-toggle.html %}` where you want it.
-2. **Variables** in `_sass/_custom.scss`, after the `@use` lines. Every colour, font and radius is a `--museum-*` variable listed at the top of `_sass/_museum.scss` (light) and `_sass/_modern.scss` (modern and dark). For example:
+1. **Settings** in `_data/theme.yml`: `color-mode-toggle`, `view-mode-toggle`, `default-view`, `thumb-fit`, `font-cdn`. The grid/list switch is added to Browse and Search automatically; to place it yourself, put `{% include view-mode-toggle.html %}` where you want it.
+2. **Variables** in `_sass/_custom.scss`, after the `@use` lines. Every colour, font and radius is a `--museum-*` variable listed at the top of `_sass/_museum.scss` (base) and `_sass/_modern.scss` (the look and dark). For example:
 
    ```scss
    :root { --museum-accent: #2a4f7a; --museum-accent-rgb: 42, 79, 122; }
    :root[data-bs-theme="dark"] { --museum-accent: #7da8d6; }
-   :root { --museum-heading-font: var(--museum-sans); } // sans-serif headings in the museum look
    ```
 
 3. **Extra rules** in `_sass/_custom.scss`, after the variables.
@@ -158,13 +153,19 @@ The same steps work for your own look:
 
 1. **Start from Bootstrap's variables.** Bootstrap 5.3 reads its colours, fonts and radii from CSS variables (`--bs-body-bg`, `--bs-primary`, `--bs-border-radius` ...). Set them once in a new Sass file, and every component follows. `_sass/_museum.scss` sets them from a short list of its own variables, so one palette drives the whole site.
 2. **Put your styles in new files** under `_sass/`, and load them with `@use` at the end of `_sass/_custom.scss`, the file CB-CSV leaves for this. Do not edit `_base.scss` or the other CB-CSV Sass files.
-3. **Hang alternative looks on an attribute.** Write the second look under a selector such as `:root[data-style="modern"]`, and set the attribute from `_data/theme.yml` (`_includes/head/color-mode.html`). For dark mode, use Bootstrap's own `[data-bs-theme="dark"]`.
+3. **Hang the look on an attribute.** Write it under a selector such as `:root[data-style="modern"]`, and set the attribute in `_includes/head/color-mode.html`. A second look would be another value of the same attribute. For dark mode, use Bootstrap's own `[data-bs-theme="dark"]`.
 4. **Add markup as new includes and layouts**, with names CB-CSV does not use. A new home page is a new layout that the page picks in its front matter, like `home-museum`.
 5. **Keep edits to CB-CSV's templates to a few lines** that call your includes. When a whole include has to change, like the menu here, copy it under a new name and change the copy, instead of editing CB-CSV's file. Write the edits down in your README, as above, so they can be redone on a newer CB-CSV.
 
 ## Example
 
 - [cb-theme-test](https://nakamura196.github.io/cb-theme-test/) ([repository](https://github.com/nakamura196/cb-theme-test)): CB-CSV's demo collection with this add-on, in the modern look with the light/dark switch.
+
+## Upgrading from 0.1
+
+Version 0.2.0 has one look. The `museum` look (warm paper, serif headings, the title banner above the menu) is gone, and `theme-style` in `_data/theme.yml` is ignored, so you can delete that line.
+Sites that used `theme-style: modern` look the same as before. Sites that used `museum` now get the modern look.
+To update a copy of the add-on, replace the files listed in `MUSEUM-THEME.md` with the new ones.
 
 ## Where to Send Fixes
 
