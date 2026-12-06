@@ -25,7 +25,7 @@ CollectionBuilder-CSV のアドオン: Museum テーマ
 | `_sass/_modern.scss` | 見た目そのもの。配色、ダークの配色、1 行のヘッダー、資料ページの組み方 |
 | `_includes/head/color-mode.html` | ページを描く前に、見た目（`data-style="modern"`）、ライト／ダーク、格子／リストの表示を決める（ダークのページが一瞬白く光らないように） |
 | `_includes/color-mode-toggle.html` | メニューのライト／ダーク切り替えボタン |
-| `_includes/museum-header.html` | 全ページの上端。メニュー、続けてタイトルの帯を出す |
+| `_includes/museum-header.html` | 全ページの上端。メニューと、求められた頁では画像の帯を出す。CB-CSV のタイトルの帯（サイト名・説明の一文・ロゴ）は既定では出さない（サイト名はメニューに出る）。出すには `_data/theme.yml` に `title-banner: true` |
 | `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名と切り替えボタンを足し、狭い画面のロゴを外したもの |
 | `_includes/museum-nav-extra.html` | メニューの帯の検索欄の後ろにある空きの枠。自分の項目（言語の切り替えなど）を置く |
 | `_includes/view-mode-toggle.html` | 一覧と検索のページの、格子／リストの切り替えボタン |
@@ -44,7 +44,7 @@ CB-CSV のプロジェクトに足す:
 
 同じファイルを Jekyll のテーマ gem にしたものが [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme) です。版の番号 1 つでテーマを更新したいときは、コピーの代わりにこちらを使います。
 
-- `Gemfile` に足す: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.2.0"`
+- `Gemfile` に足す: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.2.1"`
 - `_config.yml` に足す: `theme: cb-museum-theme`
 - `bundle install` のあと、同じく「[既存のファイルへの変更](#既存のファイルへの変更)」を行う。
 
@@ -165,6 +165,10 @@ CB-CSV のメニュー（`_includes/collection-nav.html`）とタイトルの帯
 バージョン 0.2.0 の見た目は 1 種類です。`museum`（生成りの紙の色、明朝体の見出し、メニューの上のタイトルの帯）はなくなり、`_data/theme.yml` の `theme-style` は無視されます。その行は消してかまいません。
 `theme-style: modern` だったサイトの見た目は変わりません。`museum` だったサイトは modern の見た目になります。
 このアドオンの写しを更新するときは、`MUSEUM-THEME.md` に並んでいるファイルを新しいものに入れ替えます。
+
+## 0.2.1 への更新
+
+バージョン 0.2.1 では、メニューの下の CollectionBuilder のタイトルの帯（サイト名・説明の一文・所属機関のロゴ）を既定では出しません。サイト名はメニューに、ロゴはフッターに出ているためです。残したいときは `_data/theme.yml` に `title-banner: true` を足してください。トップページなどの画像の帯（`banner-featured-image`、`home-museum`）は変わりません。
 
 ## 直しの送り先
 

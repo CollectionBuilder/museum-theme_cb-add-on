@@ -25,7 +25,7 @@ This cb-add-on contains:
 | `_sass/_modern.scss` | the look: palette, dark palette, one-row header, item-page layout |
 | `_includes/head/color-mode.html` | sets the look (`data-style="modern"`), light/dark (`data-bs-theme`) and grid/list (`data-view`) before the page is drawn, so a dark page does not flash white |
 | `_includes/color-mode-toggle.html` | the light/dark button in the menu |
-| `_includes/museum-header.html` | the top of every page: the menu, then the title banner |
+| `_includes/museum-header.html` | the top of every page: the menu, then the featured image banner on pages that ask for one. CB-CSV's plain title banner is off by default (the menu shows the site name); set `title-banner: true` in `_data/theme.yml` to draw it |
 | `_includes/museum-nav.html` | the theme's menu bar, a copy of CB-CSV's `collection-nav.html` with the site name and the switch, without the small-screen logo |
 | `_includes/museum-nav-extra.html` | an empty slot in the menu bar after the search box, for your own items (for example a language switch) |
 | `_includes/view-mode-toggle.html` | the grid/list layout switch for Browse and Search pages |
@@ -44,7 +44,7 @@ Add to CB-CSV project:
 
 The same files are also packaged as a Jekyll theme gem, [cb-museum-theme](https://github.com/nakamura196/cb-museum-theme). Use it instead of copying if you want to update the theme by changing one version number.
 
-- Add to `Gemfile`: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.2.0"`
+- Add to `Gemfile`: `gem "cb-museum-theme", git: "https://github.com/nakamura196/cb-museum-theme.git", tag: "v0.2.1"`
 - Add to `_config.yml`: `theme: cb-museum-theme`
 - Run `bundle install`, then make the same [Changes to Existing Files](#changes-to-existing-files).
 
@@ -166,6 +166,10 @@ The same steps work for your own look:
 Version 0.2.0 has one look. The `museum` look (warm paper, serif headings, the title banner above the menu) is gone, and `theme-style` in `_data/theme.yml` is ignored, so you can delete that line.
 Sites that used `theme-style: modern` look the same as before. Sites that used `museum` now get the modern look.
 To update a copy of the add-on, replace the files listed in `MUSEUM-THEME.md` with the new ones.
+
+## Upgrading to 0.2.1
+
+Version 0.2.1 no longer draws CollectionBuilder's plain title banner (site title, tagline and organization logo) under the menu, because the menu already shows the site name and the footer shows the logo. To keep it, add `title-banner: true` to `_data/theme.yml`. The featured image banner (`banner-featured-image`, the `home-museum` home page) is not affected.
 
 ## Where to Send Fixes
 
